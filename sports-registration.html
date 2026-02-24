@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sports Registration</title>
+    <style>
+      body {
+        /* margin: 50px; */
+        margin-left: 25vh;
+        margin-right: 25vh;
+        margin-top: 50px;
+        margin-bottom: 50px;
+        font-family: "freeMono", monospace, "Courier New", Courier, monospace;
+        background-color: #ffffff;
+        color: #1f2937;
+      }
+      .container {
+        max-width: 950px;
+        margin: 30px auto;
+        background-color: #ffffff;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        text-align: center;
+        text-decoration: underline;
+        color: #ff6200;
+        margin: 0 0 18px 0;
+      }
+      h2 {
+        margin: 26px 0 10px 0;
+        color: #111827;
+      }
+      .note {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #6b7280;
+        text-align: center;
+      }
+      /* Table styling */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #000000;
+        padding: 10px;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        background-color: #ff6200;
+        font-weight: 700;
+      }
+      tbody tr:nth-child(even) {
+        background-color: #ffe9dc;
+      }
+      /* Form styling */
+      form {
+        margin-top: 30px;
+      }
+      .row2 {
+        display: grid;
+        flex-direction: column;
+        gap: 5px;
+      }
+      @media (min-width: 760px) {
+        .row2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      input,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 9px 10px;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-size: 14px;
+        outline: none;
+      }
+      input:focus,
+      select:focus {
+        border-color: #0b6aa2;
+        box-shadow: 0 0 0 3px rgba(11, 106, 162, 0.15);
+      }
+      .groupBox {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background-color: #f9fafb;
+      }
+      .groupBox label {
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .groupBox label:first-of-type {
+        margin-top: 0;
+      }
+      .groupBox input[type="radio"],
+      .groupBox input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+      .groupTitle {
+        font-weight: 800;
+        margin-bottom: 10px;
+        font-size: 13px;
+      }
+      .inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        align-items: center;
+      }
+      .inline label {
+        margin: 0;
+        font-weight: 600;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .inline input[type="radio"],
+      .inline input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+      /* Buttons */
+      .buttons {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      input[type="submit"],
+      input[type="reset"] {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      input[type="submit"] {
+        background-color: #ff6200;
+        color: white;
+      }
+      input[type="submit"]:hover {
+        background-color: #e55b00;
+      }
+      input[type="reset"] {
+        background-color: #000000;
+        color: white;
+      }
+      input[type="reset"]:hover {
+        background-color: #4b5563;
+      }
+      /* Validation messages */
+      .msg {
+        display: none;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .msg.error {
+        display: none;
+        background-color: rgba(220, 38, 38, 0.1);
+        border: 1px solid rgba(220, 38, 38, 0.25);
+        color: #7f1d1d;
+      }
+      .msg.ok {
+        display: none;
+        background-color: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        color: #065f46;
+      }
+      .small {
+        font-size: 12px;
+        color: #6b7280;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Sports Event Registration</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Soccer</td>
+          <td>3/14/26</td>
+          <td>08:00 AM</td>
+          <td>Soccer Field</td>
+        </tr>
+        <tr>
+          <td>Basketball</td>
+          <td>3/15/26</td>
+          <td>10:00 AM</td>
+          <td>Basketball Court</td>
+        </tr>
+        <tr>
+          <td>Swimming</td>
+          <td>3/16/26</td>
+          <td>11:00 AM</td>
+          <td>Swimming Pool</td>
+        </tr>
+        <tr>
+          <td>Tennis</td>
+          <td>3/17/26</td>
+          <td>01:00 PM</td>
+          <td>Tennis Court</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form id="regForm" method="post">
+      <div class="row2">
+        <label for="name">Full Name (required)</label>
+        <input
+          type="text"
+          placeholder="Enter your full name"
+          id="name"
+          name="name"
+          required
+        />
+
+        <label for="email">Email (required)</label>
+        <input
+          type="email"
+          placeholder="Enter your email"
+          id="email"
+          name="email"
+          required
+        />
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          placeholder="Create a password"
+          id="password"
+          name="password"
+          required
+        />
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          placeholder="Confirm your password"
+          id="confirmPassword"
+          name="confirmPassword"
+          required
+        />
+
+        <label for="age">Age (range 16-80)</label>
+        <input
+          type="number"
+          placeholder="Enter your age"
+          id="age"
+          name="age"
+          min="16"
+          max="80"
+          required
+        />
+      </div>
+
+      <div class="row2">
+        <div class="groupBox">
+          <div class="groupTitle">Ticket Type</div>
+          <label>
+            <input type="radio" name="ticket" value="standard" required />
+            Standard
+          </label>
+
+          <label>
+            <input type="radio" name="ticket" value="vip" required />
+            VIP
+          </label>
+
+          <label>
+            <input type="radio" name="ticket" value="student" required />
+            Student
+          </label>
+        </div>
+
+        <div class="groupBox">
+          <div class="groupTitle">Extra Options</div>
+          <label>
+            <input type="checkbox" name="extra" value="parking" />
+            Parking
+          </label>
+
+          <label>
+            <input type="checkbox" name="extra" value="meal" />
+            Meal
+          </label>
+
+          <label>
+            <input type="checkbox" name="extra" value="merchandise" />
+            Merchandise
+          </label>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="groupBox">
+          <div class="groupTitle">Country</div>
+          <select id="country" name="country" required>
+            <option value="usa">United States</option>
+            <option value="canada">Canada</option>
+            <option value="mexico">Mexico</option>
+            <option value="japan">Japan</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="groupBox">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" name="eventDate" required />
+        </div>
+
+        <div class="groupBox">
+          <label for="eventTime">Event Time</label>
+          <input type="time" id="eventTime" name="eventTime" required />
+        </div>
+      </div>
+
+      <input type="submit" value="Submit Registration" />
+      <input type="reset" value="Reset Form" />
+    </form>
+  </body>
+
+  <script>
+    const form = document.getElementById("regForm");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const ageInput = document.getElementById("age");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      if (ageInput.value < 16 || ageInput.value > 80) {
+        alert("Age must be between 16 and 80.");
+        return;
+      }
+
+      alert("Registration successful!");
+      form.reset();
+    });
+  </script>
+</html>
